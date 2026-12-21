@@ -1,0 +1,31 @@
+{
+  "checkedUtc": "2026-12-21T14:26:38.090532+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [],
+  "otherReferences": [
+    {
+      "label": "Constant-time implementation verification",
+      "citation": "José Bacelar Almeida, Manuel Barbosa, Gilles Barthe, François Dupressoir, Michael Emmi. Verifying Constant-Time Implementations. 25th USENIX Security Symposium, 2016, pp. 53-70.",
+      "doi": null,
+      "catalogId": "CL1509",
+      "checkedUtc": "2026-12-21",
+      "officialSource": "https://www.usenix.org/conference/usenixsecurity16/technical-sessions/presentation/almeida",
+      "linkLabel": "Official proceedings entry",
+      "noDoiReason": "The official USENIX proceedings entry and BibTeX display no DOI; the official publication URL is retained.",
+      "note": "The published defensive verification method for constant-time software implementations.",
+      "title": "Verifying Constant-Time Implementations",
+      "authors": [
+        "José Bacelar Almeida",
+        "Manuel Barbosa",
+        "Gilles Barthe",
+        "François Dupressoir",
+        "Michael Emmi"
+      ],
+      "year": 2016,
+      "catalogRowAtCheck": 1696,
+      "catalogYearAtCheck": 2016,
+      "catalogPagesAtCheck": 19,
+      "editionNote": "The official proceedings citation gives pp. 53–70. The catalog reports a 19-page stored file; byte-equivalence of that copy was not checked."
+    }
+  ]
+}

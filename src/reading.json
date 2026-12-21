@@ -1,0 +1,13 @@
+[
+  {
+    "label": "Constant-time implementation verification",
+    "citation": "José Bacelar Almeida, Manuel Barbosa, Gilles Barthe, François Dupressoir, Michael Emmi. Verifying Constant-Time Implementations. 25th USENIX Security Symposium, 2016, pp. 53-70.",
+    "doi": null,
+    "catalogId": "CL1509",
+    "checkedUtc": "2026-12-21",
+    "officialSource": "https://www.usenix.org/conference/usenixsecurity16/technical-sessions/presentation/almeida",
+    "linkLabel": "Official proceedings entry",
+    "noDoiReason": "The official USENIX proceedings entry and BibTeX display no DOI; the official publication URL is retained.",
+    "note": "The published defensive verification method for constant-time software implementations."
+  }
+]
