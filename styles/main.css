@@ -833,6 +833,100 @@ canvas {
   }
 }
 
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+.challenge-callout {
+  margin: 0 0 1.5rem;
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+}
+
+.challenge-callout a {
+  font-weight: 700;
+}
+
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent);
+  --student-accent-ink: var(--on-accent);
+  --student-bg: var(--chart-surface);
+  --student-bg-raised: var(--panel);
+  --student-surface: var(--panel);
+  --student-surface-2: var(--bg-soft);
+  --student-surface-3: var(--bg-soft);
+  --student-border: var(--border);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--text);
+  --student-text-muted: var(--muted);
+  --student-neutral: var(--muted);
+  --student-neutral-bg: var(--bg-soft);
+  --student-ok: var(--ok);
+  --student-ok-bg: color-mix(in srgb, var(--ok) 14%, var(--panel));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warn);
+  --student-warning-bg: color-mix(in srgb, var(--warn) 12%, var(--panel));
+  --student-alarm: var(--danger);
+  --student-alarm-bg: color-mix(in srgb, var(--danger) 12%, var(--panel));
+  --student-alarm-ink: var(--text);
+  --student-display: "Space Grotesk", "Trebuchet MS", sans-serif;
+  box-sizing: border-box;
+  /* As wide as the panels above it. */
+  width: calc(100% - 1.6rem);
+  max-width: calc(1140px - 2.4rem);
+  margin: 0 auto 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  /* The page header is sticky. A link to the panel must stop below it. */
+  scroll-margin-top: 5rem;
+}
+
+@media (min-width: 720px) {
+  #challenge {
+    width: calc(100% - 2.4rem);
+  }
+}
+
+/* The page draws every button as wide as its panel, with a colour gradient. */
+#challenge .action-btn {
+  width: auto;
+  background-image: none;
+}
+
+/* The page sets one size on every p and li. Inside these parts the size of the panel is right. */
+#challenge :is(.student-share, .student-transcript) p,
+#challenge .student-python-reference li {
+  font-size: inherit;
+}
+
+#challenge pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+
+/* The values in the list of calls are plain text, without the box that the page draws around code. */
+#challenge .student-query code {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+/* Many code fonts draw -> and <= as one sign that nobody can type. Show the single signs. */
+#challenge,
+#challenge :is(#student-code, input, select, pre, code) {
+  font-variant-ligatures: none;
+}
+
+/* One game makes hundreds of measurements. The list scrolls, so the solution and the kit stay near. */
+#challenge #student-trace {
+  max-height: 24rem;
+  overflow-y: auto;
+}
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);

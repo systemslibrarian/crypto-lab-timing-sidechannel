@@ -274,7 +274,11 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // into a named failure naming the locator.
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  await page.addInitScript((t) => {
+    // The Challenge runs Python in a sandboxed frame without storage. Only the page has a theme.
+    if (window.top !== window) return;
+    localStorage.setItem('theme', t);
+  }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -945,4 +949,20 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await page.locator('.code-compare pre').first().focus();
   await expect(page.locator('.code-compare pre').first()).toBeFocused();
   await scanAt('a source listing focused — the keyboard route into the scroller at 380px');
+
+  // ── Challenge ───────────────────────────────────────────────────────────
+  // Every folded part open, once with a finished batch and once with a run that
+  // stopped on an error.
+  await expect(page.locator('#challenge #student-code')).toBeVisible();
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge: ten games won by the worked attack, every disclosure open');
+
+  await page.locator('#student-code').fill('def recover(oracle) -> str:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge: a run that stopped on an error');
 }

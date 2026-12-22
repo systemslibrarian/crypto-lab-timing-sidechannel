@@ -125,6 +125,7 @@ function renderAppShell(): void {
         <p class="cl-hero-why-text">Non-constant-time comparison of secrets, MACs, and tokens has broken real production systems. Execution time alone can leak a secret with no crash, error, or access to it — which is why constant-time equality is a security requirement, not an optimization.</p>
       </aside>
     </header>
+    <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
     <main id="main-content" aria-label="Timing side-channel demo">
       <section class="why" aria-labelledby="s1-title">

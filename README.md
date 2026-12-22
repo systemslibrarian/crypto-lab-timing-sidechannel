@@ -13,6 +13,10 @@ password hashes, and tokens — under a side-channel threat model where the atta
 observes timing rather than output. It is an educational demonstration, not a
 production library.
 
+At the end of the page is the **Challenge**. Students write their own Python attack on the same
+two comparisons and measure how often it works. See
+[Challenge: recover the secret from the number of examined bytes](#challenge-recover-the-secret-from-the-number-of-examined-bytes).
+
 ## When to Use It
 
 - Use it to teach *why* constant-time comparison is mandatory for secrets, because it
@@ -68,6 +72,38 @@ both:
   length-prefixed formats do, so the correct final character has one more matching byte
   to extend into. Without it the attack recovers all but the last character.
 
+## Challenge: recover the secret from the number of examined bytes
+
+The [Challenge](https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/#challenge) asks students
+to write the attack themselves, in Python, on the page or on their own computer. Every game makes a new
+random secret of 12 characters. Each character is one of 38.
+
+- **The program receives** the length and the alphabet. It may send 456 guesses (12 × 38). For each guess
+  it receives the number of bytes that the comparison examined. The number comes from this lab's own
+  `makeIdealOracle()`, the idealised channel of Section 3. It is counted. No clock and no network takes part.
+- **The program returns** the whole secret as text.
+- **A game is won** when all 12 characters are right.
+
+| Exercise | What the student finds out | Predicted result |
+| --- | --- | --- |
+| Early-exit comparison | Only the right character lets the comparison go on to the next byte. So the program can find one position after another, each with at most 38 measurements. | 100%, with 234 measurements on average and never more than 456. |
+| Constant-time comparison | The count is 13 for every guess, so it says nothing about the secret. | 0%. One guess is right in 1 of about 9 × 10¹⁸ games. No program can do better. |
+
+A full search has 38¹² secrets to try, about 9 × 10¹⁸. The result shows how many guesses the program
+measured, so that students can compare the two numbers. The game says nothing about noise. Section 3 with the
+live timer shows why a real attacker must repeat each measurement.
+
+The take-home kit in [`python/`](python/README.md) plays the same games without a browser. It needs Python
+3.10 or newer and nothing else:
+
+```bash
+python3 python/run_game.py python/starters/early_exit.py
+```
+
+The kit has its own Python version of both comparisons. The expected counts in
+`python/fixtures/secret-recovery.json` were made with outside tools: GNU `cmp` reports the first byte that
+differs, and `wc` counts the bytes of a complete comparison. The page and the kit must both reproduce them.
+
 ## How to Run Locally
 
 ```bash
@@ -77,9 +113,24 @@ npm install
 npm run dev
 ```
 
-There are no environment variables. `npm test` runs the Vitest suite (comparison
-primitives, the recovery engine against deterministic oracles, statistics, and a
-happy-dom + axe UI integration test); `npm run build` type-checks and produces `dist/`.
+There are no environment variables. `npm test` runs the tests of the Python kit, the Vitest suite
+(comparison primitives, the recovery engine against deterministic oracles, statistics, the rules of the
+Challenge, and a happy-dom + axe UI integration test) and the test of the publishing script;
+`npm run build` type-checks and produces `dist/`.
+
+## Build & Verify
+
+```bash
+npm run lint
+npm test                          # the 11 tests of the Python kit, the 54 Vitest tests and the publishing test
+npm run test:python               # only the tests of the Python kit; needs Python 3.10 or newer
+npm run build
+npm run test:a11y                 # all browser tests: accessibility, claims, key lifecycle and the Challenge
+npm run test:challenge-mutations  # puts 65 deliberate mistakes into the Challenge; the tests must catch each one
+```
+
+The rules of the Challenge are in `src/challenge/secret-recovery.ts`, and its panel is in
+`src/student-challenge.ts`.
 
 ## Part of the Crypto-Lab Suite
 

@@ -1,0 +1,400 @@
+{
+  "recordedAt": "2026-12-22T15:41:03.097Z",
+  "testFile": "src/challenge/secret-recovery.test.ts",
+  "sourceSha256": "47c62f17017877455ad9d3ab38350df27d5cbe88fe600b0a91cb86312729205c",
+  "baselineArtifactSha256": "d42c1f873f06eee81225d277a6e7b30e6e00e2b73a606fb12c170dbff6860388",
+  "restoredArtifactSha256": "d42c1f873f06eee81225d277a6e7b30e6e00e2b73a606fb12c170dbff6860388",
+  "mutations": [
+    {
+      "name": "eleven right characters are enough",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "4184bc4e8b5aff01cd3ab75606d2f55b9ace2809d051fdd49ebebf1de90d9dbe",
+      "failedTest": "needs every character of the secret"
+    },
+    {
+      "name": "the last character is not compared",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "272b07ef1a1044a4156711ef7eac4f35f845ace9a929187a7a5cd6d445f8d3bc",
+      "failedTest": "needs every character of the secret"
+    },
+    {
+      "name": "the first character is not compared",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "ef731c7ef0170135cea39ce50a0e045202a932e48dfe127f34b7446b039fef9a",
+      "failedTest": "needs every character of the secret"
+    },
+    {
+      "name": "the right characters in another order are enough",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "541ac2c74ed45c0eb4d7d35fe3909e195d67369b788dedcdaf697b607392c65f",
+      "failedTest": "needs every character of the secret"
+    },
+    {
+      "name": "a wrong answer wins and the secret loses",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "e384478ff8cf86f7f330085bd5ff048089e4fe4ecb8bf58aeb678a75b7c79deb",
+      "failedTest": "needs every character of the secret"
+    },
+    {
+      "name": "the answer is compared with itself",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "c9f03c4c06163fc74f6b586cc0cd73027421aed1e4d53384a95b9b4e5c102947",
+      "failedTest": "needs every character of the secret"
+    },
+    {
+      "name": "every finished game is a win",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "d466f0d88cdd03557654891de412e7afe981b348cfcdbfbd93ca1bbc8945fb01",
+      "failedTest": "returns a record and the transcript after the game, and accepts one answer only"
+    },
+    {
+      "name": "no game is a win",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "b34bf280c32e1d4c1f283e831b4d97b5a97adc5eed99bb052a13d870dc088daa",
+      "failedTest": "is won by the attack in fresh games, and not when the program ignores the counts"
+    },
+    {
+      "name": "the answer is compared with another secret",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "9cef98950409a5b4341b92a9e773095865ee1dcad61febf827358b9bbada0cd0",
+      "failedTest": "is won by the attack in fresh games, and not when the program ignores the counts"
+    },
+    {
+      "name": "the matching characters are counted from the wrong end",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "f806b58527d323af0993648af29ac2f53fd9f43656b0a24df1fa7dc3bd5070ab",
+      "failedTest": "needs every character of the secret"
+    },
+    {
+      "name": "every secret is the same",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "1c23a862829b6b802a5ef2d16895d364cfed6c06d54e4c4339909a0a05655eec",
+      "failedTest": "makes a new secret for every game"
+    },
+    {
+      "name": "the secret has letters only",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "cca3cef46112202708256950a62d8e3d1b4065d6d38bc920e0c1928e42ad2803",
+      "failedTest": "makes a new secret for every game"
+    },
+    {
+      "name": "the first character is always the same",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "b6561c6199b6e6d65cc7d1248e9f1629526e1ed12e7d7a6fb3c2df949a9050fe",
+      "failedTest": "makes a new secret for every game"
+    },
+    {
+      "name": "half of the secret repeats the other half",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "9ae5e388e927e30e74aa29f645f73d8ee2f46f046141f730c5a22c72261021a9",
+      "failedTest": "makes a new secret for every game"
+    },
+    {
+      "name": "the secret is one character short",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "f56dc218660ff34b0beb3454e3fc4545abdf57a0ea9e16e98df709c2b8786baa",
+      "failedTest": "makes a new secret for every game"
+    },
+    {
+      "name": "every game of the page has the same secret",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "f71144c3b29461990010754c828c1a3f26f2c465635a95b25bf52cab8c0f892c",
+      "failedTest": "makes a new secret for every game"
+    },
+    {
+      "name": "the secret is made once and stays the same for all games",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "c8c2ba55640c56927c6053cff36b955bb0d5e168c421f198084e705c3fd6198c",
+      "failedTest": "makes a new secret for every game"
+    },
+    {
+      "name": "the secret of a test is ignored",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "9f6189b967abaa48fde3fdf922c5e0e20d2364abe18017b1d6c5bc800c7d21e5",
+      "failedTest": "gives the counts that cmp and wc give"
+    },
+    {
+      "name": "both exercises use the early-exit comparison",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "e46e343376bc55cef444b9a0d05559fb7ad0c0a99fea844306c2326bfb59290d",
+      "failedTest": "gives the same count for every guess with the constant-time comparison, so the attack loses"
+    },
+    {
+      "name": "both exercises use the constant-time comparison",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "a79c115299297482242ed032e9aa89111b761ac701afb0311376c9d982a18c99",
+      "failedTest": "is won by the attack in fresh games, and not when the program ignores the counts"
+    },
+    {
+      "name": "the two comparisons are swapped",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "52a05d6db95ba454626ec3629589d2c0565526d8f3a034e9788f339802a3d536",
+      "failedTest": "counts with the lab's own oracle and comparisons"
+    },
+    {
+      "name": "the oracle compares with another secret",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "14d51d573c073d40bc912c33284e6b75733f38a6a8c0b6738cf1fae4f6110f05",
+      "failedTest": "needs as many measurements as the outside tool for the same secrets, and never more than the budget"
+    },
+    {
+      "name": "the oracle shows a count that is too high",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "14c361df39ef745d4c2ddc3875747cdfacb21766989c871306d4191909378b15",
+      "failedTest": "gives the counts that cmp and wc give"
+    },
+    {
+      "name": "the oracle leaves out the delimiter",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "89d6e1c73337fb6bb5c96a4bf1507cbc83347de54e9238ad703011f729033452",
+      "failedTest": "gives the counts that cmp and wc give"
+    },
+    {
+      "name": "the count is the number of right characters, wherever they stand",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "bcccbc3a8ea9680ab335b0bbed191fb4414a2aedbc61d81477c9dd4152d9962a",
+      "failedTest": "gives the counts that cmp and wc give"
+    },
+    {
+      "name": "the oracle only says right or wrong",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "7087be2e71f0755dcc43bdde4603f5b30657c6a380e2ad0b2d163fd008ef3b70",
+      "failedTest": "gives the counts that cmp and wc give"
+    },
+    {
+      "name": "info() also gives away the secret",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "af0d4e338edeafb770ab6b6c774210b96b0945c4e169924dc960d61a56795141",
+      "failedTest": "pins the sizes, the limits and what info() gives away"
+    },
+    {
+      "name": "info() also says which comparison the game uses",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "2089c510b0174dd57c07f121029177eae6249a82ccf35ffa959f0e080c4c730f",
+      "failedTest": "pins the sizes, the limits and what info() gives away"
+    },
+    {
+      "name": "info() names a wrong length",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "dfb85284748c885b48acbbbbf2d631a702a7e41bf0f54903ab654b805f255264",
+      "failedTest": "pins the sizes, the limits and what info() gives away"
+    },
+    {
+      "name": "info() leaves out a character of the alphabet",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "f7c2c42bf6d377b7e6c69d8eb489f750d852254cb85a6e621f3b9d64e92c7644",
+      "failedTest": "pins the sizes, the limits and what info() gives away"
+    },
+    {
+      "name": "info() shows only the characters of the secret",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "be1ce027345a9a7c4220fd9cfe8df1984efbd5efa77bd66ed40afae04f5bdd4e",
+      "failedTest": "pins the sizes, the limits and what info() gives away"
+    },
+    {
+      "name": "the secret is one character shorter",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "dce80d5675e0cd34beef0ad59612922936b8d90f0b36958b36286b38d33a4311",
+      "failedTest": "pins the sizes, the limits and what info() gives away"
+    },
+    {
+      "name": "one more measurement is allowed",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "55e6bf599c612c101e0e2523ef0cd6b97f190b4c69ce4bd5a00c7096573f663e",
+      "failedTest": "pins the sizes, the limits and what info() gives away"
+    },
+    {
+      "name": "the budget is too small for the most expensive secret",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "430da6532bbfe902479566c73b4672766582822e80d2479f540ddbd595983bee",
+      "failedTest": "needs as many measurements as the outside tool for the same secrets, and never more than the budget"
+    },
+    {
+      "name": "one more call to info() is allowed",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "9cbf47c908b48671933d1dd460604daa549003c399963407f496429d5ff3396a",
+      "failedTest": "pins the sizes, the limits and what info() gives away"
+    },
+    {
+      "name": "the full search is described with a wrong number",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "f319621d36c06f92a118189905a15cfd8c8b799436593850eace3f89044a6bb5",
+      "failedTest": "pins the sizes, the limits and what info() gives away"
+    },
+    {
+      "name": "the width leaves out the delimiter",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "c820c702ac887c91e03422cebbb7611fc5bd4e6a1f92e7739e539a5bb7d78dad",
+      "failedTest": "pins the sizes, the limits and what info() gives away"
+    },
+    {
+      "name": "the limit of measurements is not used",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "d610864d1842bea332418c0a0013c2bb8d175fe24ad96bd716461c6ef118af8d",
+      "failedTest": "stops the game at a wrong guess, an argument to info() or too many calls"
+    },
+    {
+      "name": "the limit of info() is not used",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "ae8a0dca42e62c0cb42cd165a591f5df67af6d64849cd268c8d86366977b1735",
+      "failedTest": "stops the game at a wrong guess, an argument to info() or too many calls"
+    },
+    {
+      "name": "measurements are free",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "6c35eae68bd28f45bc39f0df34ac003eb6961a2822e98ea51686d214c0b767b1",
+      "failedTest": "stops the game at a wrong guess, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() uses up a measurement",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "892e9b98aa075f04e4b851552ceeb1006960c8e7a0ab1254a9caaf2b7d90a770",
+      "failedTest": "returns a record and the transcript after the game, and accepts one answer only"
+    },
+    {
+      "name": "info() takes any argument",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "5b6af73181fa7732daf8428fbd0a1cd8c721f96d86ab5c1f84cb5e001a056fa7",
+      "failedTest": "stops the game at a wrong guess, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() takes a list of arguments",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "435b0fb0c6c5b0f1efd2e7686c411c803c0c5c619caea9d0fd14d470dac37535",
+      "failedTest": "stops the game at a wrong guess, an argument to info() or too many calls"
+    },
+    {
+      "name": "a guess is not checked",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "60db20f636904dbd16738f6bc2dcad3a8b1dcf4f7f0a0209be68058afe08e717",
+      "failedTest": "stops the game at a wrong guess, an argument to info() or too many calls"
+    },
+    {
+      "name": "the game accepts any answer",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "67efdf0ff81d91ff9168718409fdc01480681c119e0fc391b76cc6f44768e7ac",
+      "failedTest": "stops the game when the answer cannot be a secret"
+    },
+    {
+      "name": "bytes get no advice",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "950672a23661ea066acce2286ec00f62db52b233e6e827f3dad578ddba8f0434",
+      "failedTest": "stops the game when the answer cannot be a secret"
+    },
+    {
+      "name": "bytes are turned into text",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "740dc88ae5b051ee40021a6e3b6fc84036d2e1fb2c6a79330114b4d919c4ec13",
+      "failedTest": "stops the game when the answer cannot be a secret"
+    },
+    {
+      "name": "a value that is no text is turned into text",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "380074416d3d5d8b1e48637426d4180fbcb43a17847b7eab83344a7e8252794f",
+      "failedTest": "stops the game when the answer cannot be a secret"
+    },
+    {
+      "name": "a text may be too short",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "eaeff7dec085591351753f806ae1130435114f689f3094414991e4b749634081",
+      "failedTest": "stops the game when the answer cannot be a secret"
+    },
+    {
+      "name": "a text may be too long",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "577168178788f6d400ded0014b1d0aa4050c3c7fe1bd1bfa4cb5cbf3ac38aa39",
+      "failedTest": "stops the game when the answer cannot be a secret"
+    },
+    {
+      "name": "the length counts UTF-16 units, not characters",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "961f1d7368d47a1b8aaa0a65bcb90783cf14a360892722124575958ce5dfa8e2",
+      "failedTest": "stops the game when the answer cannot be a secret"
+    },
+    {
+      "name": "any character is accepted",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "bbef653739199802e62487a8588115b85fa2e59b915e5e0809cf5c1ae6f2816f",
+      "failedTest": "stops the game when the answer cannot be a secret"
+    },
+    {
+      "name": "one character of the alphabet is enough",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "2811935e1966ac484785f4f2c0b1e64171300276bccc0f8817d3d6d717d5a24e",
+      "failedTest": "stops the game when the answer cannot be a secret"
+    },
+    {
+      "name": "capital letters are accepted",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "7dcff5a474b2aee11eef9ac0fadba02886eb5aa1fb6c64ceaeb00fc3925d50cc",
+      "failedTest": "stops the game at a wrong guess, an argument to info() or too many calls"
+    },
+    {
+      "name": "a win in the second exercise is not called luck",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "54905c313555dde3048895314adc225e86e3067a7e339defc239b56629e8427a",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the note about the constant-time comparison is missing",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "8eabec3a2711722685fa81e9ef162424688d05c73e12ae1ba3a952d95ce8332b",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the note also appears in the first exercise",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "aa00f48e8b93a37a8326854441c31d0785ec2ce149bb3ed597f055ed234a401f",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "a loss does not name the secret",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "c95a25fdc7d47f405b5fcb50f89924ce8bb4380e59d03212ad88d1dc50312c33",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "a loss reports the wrong characters as right",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "2b428284d0e470661c4b49d36784d17e94f7d0f356c9aa2e90ff3958d38afc77",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the result reports a wrong number of guesses",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "dc2ac45859552843d92b8eabecb2b08871b34a7bf174eaf507931c1fdb143413",
+      "failedTest": "returns a record and the transcript after the game, and accepts one answer only"
+    },
+    {
+      "name": "the record repeats the secret in place of the answer",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "6647148634695d058a6c69632540e5ff8a04540d82a5d0cc8de2da09f0997294",
+      "failedTest": "returns a record and the transcript after the game, and accepts one answer only"
+    },
+    {
+      "name": "the record names a wrong number of matching characters",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "a1f1c2f1ddc543bcbe8e796cd11a62314b12e8007387d89cbd12e5824eb17eda",
+      "failedTest": "returns a record and the transcript after the game, and accepts one answer only"
+    },
+    {
+      "name": "the record names a wrong secret",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "a18f6de661b840620bb1efac06274d10b4b737c78fee38960aa8b00f523c02b3",
+      "failedTest": "returns a record and the transcript after the game, and accepts one answer only"
+    },
+    {
+      "name": "the record counts every call as a measurement",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "eb59f0f195a7f80fbf030f113c0e7b1c572d52da141e3b7c9217dfc5b90883f1",
+      "failedTest": "returns a record and the transcript after the game, and accepts one answer only"
+    },
+    {
+      "name": "the record names the other comparison",
+      "file": "src/challenge/secret-recovery.ts",
+      "artifactSha256": "c86eec1f3b5f435d4a1440e0817b0777fc2729b4ffde1d7a879871005df86b65",
+      "failedTest": "gives the same count for every guess with the constant-time comparison, so the attack loses"
+    }
+  ],
+  "allKilled": true
+}
