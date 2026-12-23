@@ -1,7 +1,90 @@
 {
   "checkedUtc": "2026-12-21T14:26:38.090532+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
-  "records": [],
+  "records": [
+    {
+      "doi": "10.1007/3-540-68697-5_9",
+      "title": "Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems",
+      "authors": [
+        "Paul C. Kocher"
+      ],
+      "year": 1996,
+      "venue": "Advances in Cryptology – CRYPTO ’96",
+      "pages": "104-113",
+      "catalogId": "CL14517",
+      "citation": "Paul C. Kocher. Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems. Advances in Cryptology – CRYPTO ’96, Springer, 1996, pp. 104-113.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-68697-5_9"
+    },
+    {
+      "doi": "10.1145/1455526.1455530",
+      "title": "Opportunities and Limits of Remote Timing Attacks",
+      "authors": [
+        "Scott A. Crosby",
+        "Dan S. Wallach",
+        "Rudolf H. Riedi"
+      ],
+      "year": 2009,
+      "venue": "ACM Transactions on Information and System Security",
+      "volume": "12",
+      "issue": "3",
+      "pages": "1-29",
+      "catalogId": "CL12008",
+      "citation": "Scott A. Crosby, Dan S. Wallach, Rudolf H. Riedi. Opportunities and Limits of Remote Timing Attacks. ACM Transactions on Information and System Security 12(3), 2009.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1455526.1455530"
+    },
+    {
+      "doi": "10.1109/sp.2013.42",
+      "title": "Lucky Thirteen: Breaking the TLS and DTLS Record Protocols",
+      "authors": [
+        "Nadhem J. AlFardan",
+        "Kenneth G. Paterson"
+      ],
+      "year": 2013,
+      "venue": "2013 IEEE Symposium on Security and Privacy",
+      "pages": "526-540",
+      "catalogId": "CL18460",
+      "citation": "Nadhem J. AlFardan, Kenneth G. Paterson. Lucky Thirteen: Breaking the TLS and DTLS Record Protocols. 2013 IEEE Symposium on Security and Privacy, 2013, pp. 526-540.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2013.42"
+    },
+    {
+      "doi": "10.1145/3708821.3733909",
+      "title": "Breaking Bad: How Compilers Break Constant-Time Implementations",
+      "authors": [
+        "Moritz Schneider",
+        "Daniele Lain",
+        "Ivan Puddu",
+        "Nicolas Dutly",
+        "Srđjan Čapkun"
+      ],
+      "year": 2025,
+      "venue": "Proceedings of the 20th ACM Asia Conference on Computer and Communications Security",
+      "pages": "1690-1706",
+      "catalogId": "ARX-2410.13489v2",
+      "citation": "Moritz Schneider, Daniele Lain, Ivan Puddu, Nicolas Dutly, Srdjan Čapkun. Breaking Bad: How Compilers Break Constant-Time Implementations. Proceedings of the 20th ACM Asia Conference on Computer and Communications Security (ASIA CCS 2025), 2025, pp. 1690-1706.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3708821.3733909",
+      "note": "The catalog row is the arXiv preprint 2410.13489; the published ASIA CCS 2025 DOI is cited. OpenAlex spells the last author Srđjan Čapkun."
+    },
+    {
+      "doi": "10.1109/sp40000.2020.00007",
+      "title": "JIT Leaks: Inducing Timing Side Channels through Just-In-Time Compilation",
+      "authors": [
+        "Tegan Brennan",
+        "Nicolás Rosner",
+        "Tevfik Bultan"
+      ],
+      "year": 2020,
+      "venue": "2020 IEEE Symposium on Security and Privacy",
+      "pages": "1207-1222",
+      "catalogId": "CL18293",
+      "citation": "Tegan Brennan, Nicolás Rosner, Tevfik Bultan. JIT Leaks: Inducing Timing Side Channels through Just-In-Time Compilation. 2020 IEEE Symposium on Security and Privacy, 2020, pp. 1207-1222.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp40000.2020.00007"
+    }
+  ],
   "otherReferences": [
     {
       "label": "Constant-time implementation verification",
