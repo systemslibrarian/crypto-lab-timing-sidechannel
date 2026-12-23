@@ -5,7 +5,7 @@
     "doi": "10.1007/3-540-68697-5_9",
     "catalogId": "CL14517",
     "checkedUtc": "2026-12-23",
-    "note": "Timing attacks on the private-key operations of Diffie-Hellman, RSA, DSS and other implementations; the Kocher (1996) attack that Section 1 names first among the real attacks of this shape."
+    "note": "Timing attacks on implementations of Diffie-Hellman, RSA, DSS and other systems; the Kocher (1996) RSA and Diffie-Hellman timing attacks that Section 1 names first among the real attacks of this shape."
   },
   {
     "label": "Measuring small time differences through noise",
