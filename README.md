@@ -138,10 +138,6 @@ The rules of the Challenge are in `src/challenge/secret-recovery.ts`, and its pa
 > [systemslibrarian.github.io/crypto-lab](https://systemslibrarian.github.io/crypto-lab/)
 > — spanning Atbash (600 BCE) through NIST FIPS 203/204/205 (2024).
 
----
-
-*"Whether you eat or drink, or whatever you do, do all to the glory of God." — 1 Corinthians 10:31*
-
 ## Publishing
 
 `npm run deploy` requests the existing `deploy.yml` workflow for the current remote `main`. That workflow runs this lab's verification gates before publishing its Pages artifact. A successful request means the run was queued; check the workflow and public site separately to confirm publication. GitHub CLI authentication and workflow-dispatch access are required. Local `dist` files are not uploaded by this command.
@@ -149,6 +145,8 @@ The rules of the Challenge are in `src/challenge/secret-recovery.ts`, and its pa
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
 
 - **Original timing-attack paper.** Paul C. Kocher. Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems. Advances in Cryptology – CRYPTO ’96, Springer, 1996, pp. 104-113. [doi:10.1007/3-540-68697-5_9](https://doi.org/10.1007/3-540-68697-5_9). Timing attacks on the private-key operations of Diffie-Hellman, RSA, DSS and other implementations; the Kocher (1996) attack that Section 1 names first among the real attacks of this shape.
 - **Measuring small time differences through noise.** Scott A. Crosby, Dan S. Wallach, Rudolf H. Riedi. Opportunities and Limits of Remote Timing Attacks. ACM Transactions on Information and System Security 12(3), 2009. [doi:10.1145/1455526.1455530](https://doi.org/10.1145/1455526.1455530). Measures how precisely an attacker can time a server through network jitter and designs filters that resolve 15-100 microseconds across the Internet and 100 ns on a local network; the same problem that Section 3 meets with more measurements per byte.
@@ -159,4 +157,19 @@ The rules of the Challenge are in `src/challenge/secret-recovery.ts`, and its pa
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Timing Oracle](https://systemslibrarian.github.io/crypto-lab-timing-oracle/)
+- [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/)
+- [KyberSlash](https://systemslibrarian.github.io/crypto-lab-kyberslash/)
+- [HQC Timing](https://systemslibrarian.github.io/crypto-lab-hqc-timing/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+---
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

@@ -219,19 +219,29 @@ export async function assertSingleBanner(page: Page): Promise<void> {
  * reliably visible to a source grep, because a role can be assigned as a JS
  * property in an element-creation helper rather than as markup. Ask the DOM.
  *
- * This lab has five lists — the two proof-card `<ul>`s, the Section 4
- * `<ul class="rules">`, the Section 5 `<ol class="rules">` (which carries an
- * `aria-label`, fine on the implicit `list` role), and the `.why-top` results
- * `<ol>` — and none carries a `role`. `.why-top` is also the only one that is
- * ever empty, and only before a run, when it does not exist at all — a property
- * of the content, not of the code, which is exactly why the assertion is cheap
- * enough to keep.
+ * The lab's own lists — the two proof-card `<ul>`s, the Section 4
+ * `<ul class="rules">`, the Section 5 `<ol class="rules">` and the Section 6
+ * `<ol class="rules">` (both carry an `aria-label`, fine on the implicit `list`
+ * role), and the `.why-top` results `<ol>` — carry no `role`. `.why-top` is also
+ * the only one that is ever empty, and only before a run, when it does not exist
+ * at all — a property of the content, not of the code, which is exactly why the
+ * assertion is cheap enough to keep.
+ *
+ * Three lists of the shared page layout carry `role="list"` on purpose: the
+ * exhibit strip's `<ol>`, and the `<ul>`s of Further reading and Related demos.
+ * Their markers are removed with `list-style: none`, and WebKit then drops the
+ * implicit list role unless it is stated. `role="list"` is the role the element
+ * already has, so it orphans nothing; it is allowed only on a list that holds
+ * `<li>` children, so the empty-list `aria-required-children` failure stays
+ * caught. Any other role on a list still fails.
  */
 export async function assertListSemantics(page: Page): Promise<void> {
   const broken = await page.$$eval('ul[role], ol[role]', (els) =>
-    els.map(
-      (e) => `${e.tagName.toLowerCase()}[role=${e.getAttribute('role')}] with ${e.children.length} children`
-    )
+    els
+      .filter((e) => e.getAttribute('role') !== 'list' || e.querySelectorAll(':scope > li').length === 0)
+      .map(
+        (e) => `${e.tagName.toLowerCase()}[role=${e.getAttribute('role')}] with ${e.children.length} children`
+      )
   );
   expect(broken, 'an explicit role on a list deletes its list semantics').toEqual([]);
 }
@@ -682,8 +692,8 @@ export async function scan(page: Page, label: string): Promise<void> {
   // than WCAG-tagged, so `withTags` alone does not reach them — and this page
   // has the shape they catch: a sticky `<header role="banner">` above a
   // `<div id="app">` that itself contains a `<header class="cl-hero">` with an
-  // `<aside class="cl-hero-why">` inside it, plus two labelled `<nav>`s and a
-  // `<footer>` sibling.
+  // `<aside class="cl-hero-why">` inside it, plus three labelled `<nav>`s (the
+  // bar's own, the exhibit strip and Related demos) and a `<footer>`.
   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   const landmarks = await new AxeBuilder({ page })
     .withRules([

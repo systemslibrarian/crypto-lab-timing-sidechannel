@@ -15,7 +15,7 @@ import type { Page } from '@playwright/test';
  *    `.disproves`), every character of the reveal diff (`.ch.ok`, `.ch.bad`),
  *    the winning candidate chip (`.why-top li.win`), the tinted board rows
  *    (`.board-leak`, `.board-safe`), every `code` background, the data-table
- *    header rows and the `.links a` chips. Every `button`, `.panel` and `.why`
+ *    header rows and the hovered exhibit-strip cells. Every `button`, `.panel` and `.why`
  *    is a `linear-gradient`, and `html, body` is two `radial-gradient` washes
  *    over `var(--bg)`. axe resolves none of them and files them under
  *    `incomplete`, so a violations-only gate measured the contrast of almost

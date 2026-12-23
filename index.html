@@ -147,14 +147,18 @@
     else dedupeBanner();
   })();
 </script>
+    <!-- The page layout every lab shares: the hero, the Challenge callout, the numbered exhibit strip and the
+         exhibits (rendered into #app), the Challenge panel, then Further reading, Related demos and the verse,
+         all in one content column. -->
+    <div class="page-column">
     <div id="app"></div>
     <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
     <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and defensive implementation references for the components named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
       <li><strong>Original timing-attack paper.</strong> Paul C. Kocher. Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems. Advances in Cryptology – CRYPTO ’96, Springer, 1996, pp. 104-113. <a href="https://doi.org/10.1007/3-540-68697-5_9" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-68697-5_9</a>. Timing attacks on the private-key operations of Diffie-Hellman, RSA, DSS and other implementations; the Kocher (1996) attack that Section 1 names first among the real attacks of this shape.</li>
       <li><strong>Measuring small time differences through noise.</strong> Scott A. Crosby, Dan S. Wallach, Rudolf H. Riedi. Opportunities and Limits of Remote Timing Attacks. ACM Transactions on Information and System Security 12(3), 2009. <a href="https://doi.org/10.1145/1455526.1455530" target="_blank" rel="noopener noreferrer">doi:10.1145/1455526.1455530</a>. Measures how precisely an attacker can time a server through network jitter and designs filters that resolve 15-100 microseconds across the Internet and 100 ns on a local network; the same problem that Section 3 meets with more measurements per byte.</li>
       <li><strong>Lucky Thirteen timing attack on TLS.</strong> Nadhem J. AlFardan, Kenneth G. Paterson. Lucky Thirteen: Breaking the TLS and DTLS Record Protocols. 2013 IEEE Symposium on Security and Privacy, 2013, pp. 526-540. <a href="https://doi.org/10.1109/sp.2013.42" target="_blank" rel="noopener noreferrer">doi:10.1109/sp.2013.42</a>. Distinguishing and plaintext-recovery attacks on TLS and DTLS from a delicate timing analysis of decryption processing, shown in realistic networks against implementations including OpenSSL; the Lucky Thirteen attack that Section 1 names.</li>
@@ -165,10 +169,23 @@
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+    <!-- BEGIN GENERATED RELATED DEMOS -->
 
-<footer class="scripture-footer page-footer">
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-timing-oracle/">Timing Oracle</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-padding-oracle/">Padding Oracle</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-kyberslash/">KyberSlash</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hqc-timing/">HQC Timing</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+    <footer class="scripture-footer">
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

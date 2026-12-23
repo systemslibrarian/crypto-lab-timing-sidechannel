@@ -1,8 +1,9 @@
 /**
  * UI for the Timing Side-Channel lab. The centre of gravity is Section 3: an
  * animated, byte-by-byte secret-recovery attack driven purely by the oracle's
- * timing. Sections 1, 2, 4 and 5 frame it (what a timing channel is, the two
- * implementations, why constant-time is hard, and the defenses).
+ * timing. Sections 1, 2, 4, 5 and 6 frame it (what a timing channel is, the two
+ * implementations, why constant-time is hard, the key beyond the primitive, and
+ * the defenses).
  */
 
 import {
@@ -127,8 +128,20 @@ function renderAppShell(): void {
     </header>
     <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
+    <nav class="exhibit-strip" aria-label="Exhibits">
+      <ol role="list">
+        <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> What is a timing side-channel?</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Vulnerable vs constant-time</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Be the attacker — recover the secret from timing</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Why constant-time is hard</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Follow the key beyond the primitive</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> Defenses &amp; best practices</a></li>
+        <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</a></li>
+      </ol>
+    </nav>
+
     <main id="main-content" aria-label="Timing side-channel demo">
-      <section class="why" aria-labelledby="s1-title">
+      <section id="exhibit-1" class="why" aria-labelledby="s1-title">
         <h2 id="s1-title">1 · What is a timing side-channel?</h2>
         <p>
           A cryptographic check can be mathematically perfect and still leak its secret — through <em>how long it takes</em>.
@@ -142,7 +155,7 @@ function renderAppShell(): void {
         </p>
       </section>
 
-      <section class="panel" aria-labelledby="s2-title">
+      <section id="exhibit-2" class="panel" aria-labelledby="s2-title">
         <div class="panel-head">
           <h2 id="s2-title">2 · Vulnerable vs constant-time</h2>
           <div class="status-row">
@@ -186,7 +199,7 @@ function renderAppShell(): void {
         <details class="chart-data"><summary>Show sweep data (including exact bytes examined)</summary><div id="s2-sweep-table"></div></details>
       </section>
 
-      <section class="panel attack" aria-labelledby="s3-title">
+      <section id="exhibit-3" class="panel attack" aria-labelledby="s3-title">
         <div class="panel-head">
           <h2 id="s3-title">3 · Be the attacker — recover the secret from timing</h2>
           <span class="status warn">The secret below is random and hidden. The attack never sees it — only its timing.</span>
@@ -276,7 +289,7 @@ function renderAppShell(): void {
         <div id="s3-board" class="board" tabindex="0" role="region" aria-label="Results of all four target and channel combinations"></div>
       </section>
 
-      <section class="why" aria-labelledby="s4-title">
+      <section id="exhibit-4" class="why" aria-labelledby="s4-title">
         <h2 id="s4-title">4 · Why constant-time is hard</h2><p class="panel-note"><a href="https://www.hertzbleed.com/">Hertzbleed (2022)</a> and <a href="https://gofetch.fail/">GoFetch (2024)</a> illustrate hardware channels beyond a source-level constant-work model. They are not reproduced against this browser demo.</p>
         <ul class="rules">
           <li><strong>The compiler fights you.</strong> An optimizer can reintroduce a branch or short-circuit you wrote constant-time, or hoist a secret-dependent check.</li>
@@ -287,8 +300,8 @@ function renderAppShell(): void {
         <p class="panel-note">This is why constant-time code is written against the machine, tested with tools (dudect, ctgrind, TIMECOP), and—where possible—handed to vetted primitives instead of hand-rolled.</p>
       </section>
 
-      <section class="panel" aria-labelledby="key-lifecycle">
-        <h2 id="key-lifecycle">Follow the key beyond the primitive</h2>
+      <section id="exhibit-5" class="panel" aria-labelledby="key-lifecycle">
+        <h2 id="key-lifecycle">5 · Follow the key beyond the primitive</h2>
         <p class="panel-text">A constant-time signing routine covers only one part of a key’s journey.
           Before opening each stage, ask: could its observable work depend on secret data?</p>
         <ol class="rules" aria-label="Key lifecycle review">
@@ -322,8 +335,8 @@ function renderAppShell(): void {
           recovery, or establish a vulnerability in this browser demo.</p>
       </section>
 
-      <section class="panel" aria-labelledby="s5-title">
-        <h2 id="s5-title">5 · Defenses &amp; best practices</h2>
+      <section id="exhibit-6" class="panel" aria-labelledby="s5-title">
+        <h2 id="s5-title">6 · Defenses &amp; best practices</h2>
         <ol class="rules" aria-label="Constant-time defense checklist">
           <li>No secret-dependent branches.</li>
           <li>No secret-dependent memory accesses (table indices, array bounds).</li>
@@ -334,13 +347,6 @@ function renderAppShell(): void {
         <p class="panel-note">
           In practice: <code>crypto.timingSafeEqual</code> (Node), <code>hmac.compare_digest</code> (Python), <code>sodium_memcmp</code> (libsodium), the <code>@noble</code> family, and formally verified code such as HACL*. RSA implementations add blinding; AES uses AES-NI to avoid lookup-table cache leaks.
         </p>
-        <nav class="links" aria-label="Related demos">
-          <a href="https://github.com/systemslibrarian/crypto-lab-timing-oracle" target="_blank" rel="noreferrer">crypto-lab-timing-oracle</a>
-          <a href="https://github.com/systemslibrarian/crypto-lab-padding-oracle" target="_blank" rel="noreferrer">crypto-lab-padding-oracle</a>
-          <a href="https://github.com/systemslibrarian/crypto-lab-kyberslash" target="_blank" rel="noreferrer">crypto-lab-kyberslash</a>
-          <a href="https://github.com/systemslibrarian/crypto-lab-hqc-timing" target="_blank" rel="noreferrer">crypto-lab-hqc-timing</a>
-          <a href="https://crypto-lab.systemslibrarian.dev/" target="_blank" rel="noreferrer">crypto-lab landing page</a>
-        </nav>
         <p class="panel-note caveat">
           <strong>Honesty note.</strong> The “constant-time” comparator here is the correct <em>source-level</em> pattern, not an engine-level guarantee — a JS JIT can still leak. Browser timers are deliberately coarsened post-Spectre, so the live channel is noisier than native code; the idealised channel shows the same leak without that noise. The per-byte cost is amplified by real repeated work so the genuine early-exit effect clears timer granularity — it is amplified, never faked.
         </p>

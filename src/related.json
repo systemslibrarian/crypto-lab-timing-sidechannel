@@ -1,0 +1,6 @@
+[
+  { "id": "timing-oracle", "title": "Timing Oracle" },
+  { "id": "padding-oracle", "title": "Padding Oracle" },
+  { "id": "kyberslash", "title": "KyberSlash" },
+  { "id": "hqc-timing", "title": "HQC Timing" }
+]
