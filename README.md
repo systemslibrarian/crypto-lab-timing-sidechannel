@@ -122,7 +122,7 @@ Challenge, and a happy-dom + axe UI integration test) and the test of the publis
 
 ```bash
 npm run lint
-npm test                          # the 11 tests of the Python kit, the 54 Vitest tests and the publishing test
+npm test                          # the 18 tests of the Python kit, the 54 Vitest tests and the publishing test
 npm run test:python               # only the tests of the Python kit; needs Python 3.10 or newer
 npm run build
 npm run test:a11y                 # all browser tests: accessibility, claims, key lifecycle and the Challenge

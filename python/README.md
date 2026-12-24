@@ -64,9 +64,14 @@ measurement many times.
 - `oracle.py`: the two comparisons and the rules of the game.
 - `run_game.py`: plays the games and counts the wins. It prints your success rate with a 95% interval.
   Add `--trials 100` to play more games.
+- `labkit/separate_process.py`: runs your program in its own process.
 - `labkit/`: small helper functions. You do not need them here.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with
   `python3 -m unittest discover -s tests`.
+
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. Your program may use 4 seconds for each game. An error, a
+broken rule or more time than that ends the whole run, and the stopped game is not a win and not a loss.
 
 The code is for this game only. To compare real secrets in Python, use `hmac.compare_digest` from the
 standard library. The kit never uses a network.
